@@ -2,3 +2,8 @@ pandas
 openpyxl
 requests
 python-dotenv
+anthropic
+databricks-sql-connector
+sqlglot
+pydantic
+pytest
