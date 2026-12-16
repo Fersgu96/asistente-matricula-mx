@@ -1,0 +1,311 @@
+[
+  {
+    "id": "nac-01",
+    "categoria": "totales",
+    "pregunta": "¿Cuántos alumnos de educación superior hay en México en el ciclo 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      5760478
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026'"
+  },
+  {
+    "id": "nac-02",
+    "categoria": "totales",
+    "pregunta": "¿Cuántos alumnos de nuevo ingreso hubo en todo el país en el ciclo 2020-2021?",
+    "tipo": "numero",
+    "esperado": [
+      1291677
+    ],
+    "sql_referencia": "SELECT SUM(NUEVO_INGRESO) FROM workspace.anuies.silver_matricula WHERE CICLO = '2020-2021'"
+  },
+  {
+    "id": "nac-03",
+    "categoria": "totales",
+    "pregunta": "¿Cuántos egresados hubo en México en el ciclo 2010-2011?",
+    "tipo": "numero",
+    "esperado": [
+      515669
+    ],
+    "sql_referencia": "SELECT SUM(EGRESADOS) FROM workspace.anuies.silver_matricula WHERE CICLO = '2010-2011'"
+  },
+  {
+    "id": "edo-01",
+    "categoria": "estados",
+    "pregunta": "¿Cuál es la matrícula total de Querétaro en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      117494
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND ENTIDAD = 'QUERÉTARO'"
+  },
+  {
+    "id": "edo-02",
+    "categoria": "estados",
+    "pregunta": "¿Cuántos estudiantes había en el Estado de México en el ciclo 2024-2025?",
+    "tipo": "numero",
+    "esperado": [
+      597821
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2024-2025' AND ENTIDAD = 'MÉXICO'"
+  },
+  {
+    "id": "edo-03",
+    "categoria": "estados",
+    "pregunta": "¿Cuántos alumnos estudian en instituciones particulares de la CDMX actualmente?",
+    "tipo": "numero",
+    "esperado": [
+      461125
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND ENTIDAD = 'CIUDAD DE MÉXICO' AND SOSTENIMIENTO = 'PARTICULAR'"
+  },
+  {
+    "id": "edo-04",
+    "categoria": "estados",
+    "pregunta": "¿Cuántos alumnos de nuevo ingreso tuvo Nuevo León en 2019-2020?",
+    "tipo": "numero",
+    "esperado": [
+      60209
+    ],
+    "sql_referencia": "SELECT SUM(NUEVO_INGRESO) FROM workspace.anuies.silver_matricula WHERE CICLO = '2019-2020' AND ENTIDAD = 'NUEVO LEÓN'"
+  },
+  {
+    "id": "niv-01",
+    "categoria": "niveles",
+    "pregunta": "¿Cuántos estudiantes de doctorado hay en el país en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      87628
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NIVEL = 'DOCTORADO'"
+  },
+  {
+    "id": "niv-02",
+    "categoria": "niveles",
+    "pregunta": "¿Cuál es la matrícula total de posgrado en México en el ciclo 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      538272
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NIVEL IN ('ESPECIALIDAD', 'MAESTRÍA', 'DOCTORADO')"
+  },
+  {
+    "id": "niv-03",
+    "categoria": "niveles",
+    "pregunta": "¿Cuántos alumnos de técnico superior había en 2015-2016?",
+    "tipo": "numero",
+    "esperado": [
+      175227
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2015-2016' AND NIVEL = 'TÉCNICO SUPERIOR'"
+  },
+  {
+    "id": "ins-01",
+    "categoria": "instituciones",
+    "pregunta": "¿Cuántos alumnos tiene la UNAM en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      264847
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO'"
+  },
+  {
+    "id": "ins-02",
+    "categoria": "instituciones",
+    "pregunta": "¿Cuántos alumnos de nuevo ingreso recibió el IPN en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      23099
+    ],
+    "sql_referencia": "SELECT SUM(NUEVO_INGRESO) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'INSTITUTO POLITÉCNICO NACIONAL'"
+  },
+  {
+    "id": "ins-03",
+    "categoria": "instituciones",
+    "pregunta": "¿Cuál es la matrícula del Tec de Monterrey en el ciclo actual?",
+    "tipo": "numero",
+    "esperado": [
+      51604
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'INSTITUTO TECNOLÓGICO Y DE ESTUDIOS SUPERIORES DE MONTERREY'"
+  },
+  {
+    "id": "ins-04",
+    "categoria": "instituciones",
+    "pregunta": "¿Cuántos alumnos tiene la UAQ en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      25066
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'UNIVERSIDAD AUTÓNOMA DE QUERÉTARO'"
+  },
+  {
+    "id": "ins-05",
+    "categoria": "instituciones",
+    "pregunta": "¿Cuántos egresados tuvo UNITEC en el ciclo 2024-2025?",
+    "tipo": "numero",
+    "esperado": [
+      17411
+    ],
+    "sql_referencia": "SELECT SUM(EGRESADOS) FROM workspace.anuies.silver_matricula WHERE CICLO = '2024-2025' AND NOMBRE_INSTITUCION = 'UNIVERSIDAD TECNOLÓGICA DE MÉXICO'"
+  },
+  {
+    "id": "ins-06",
+    "categoria": "instituciones",
+    "pregunta": "¿Cuántos alumnos de licenciatura tiene la UVM en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      98701
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'UNIVERSIDAD DEL VALLE DE MÉXICO' AND NIVEL = 'LICENCIATURA UNIVERSITARIA Y TECNOLÓGICA'"
+  },
+  {
+    "id": "rnk-01",
+    "categoria": "rankings",
+    "pregunta": "¿Cuáles son los 3 estados con más alumnos en 2025-2026, de mayor a menor?",
+    "tipo": "ranking",
+    "esperado": [
+      "CIUDAD DE MÉXICO",
+      "MÉXICO",
+      "PUEBLA"
+    ],
+    "sql_referencia": "SELECT ENTIDAD FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' GROUP BY ENTIDAD ORDER BY SUM(MATRICULA) DESC LIMIT 3"
+  },
+  {
+    "id": "rnk-02",
+    "categoria": "rankings",
+    "pregunta": "¿Qué institución particular tiene más alumnos en Querétaro en 2025-2026?",
+    "tipo": "ranking",
+    "esperado": [
+      "UNIVERSIDAD ANÁHUAC - QUERÉTARO"
+    ],
+    "sql_referencia": "SELECT NOMBRE_INSTITUCION FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND ENTIDAD = 'QUERÉTARO' AND SOSTENIMIENTO = 'PARTICULAR' GROUP BY NOMBRE_INSTITUCION ORDER BY SUM(MATRICULA) DESC LIMIT 1"
+  },
+  {
+    "id": "rnk-03",
+    "categoria": "rankings",
+    "pregunta": "¿Qué campo de estudio tuvo más alumnos de nuevo ingreso en 2025-2026?",
+    "tipo": "ranking",
+    "esperado": [
+      "ADMINISTRACIÓN Y NEGOCIOS"
+    ],
+    "sql_referencia": "SELECT CAMPO_AMPLIO FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' GROUP BY CAMPO_AMPLIO ORDER BY SUM(NUEVO_INGRESO) DESC LIMIT 1"
+  },
+  {
+    "id": "rnk-04",
+    "categoria": "rankings",
+    "pregunta": "¿Cuáles son las 3 instituciones con más alumnos del país en 2025-2026?",
+    "tipo": "ranking",
+    "esperado": [
+      "UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO",
+      "UNIVERSIDAD DE GUADALAJARA",
+      "INSTITUTO POLITÉCNICO NACIONAL"
+    ],
+    "sql_referencia": "SELECT NOMBRE_INSTITUCION FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' GROUP BY NOMBRE_INSTITUCION ORDER BY SUM(MATRICULA) DESC LIMIT 3"
+  },
+  {
+    "id": "cmp-01",
+    "categoria": "comparaciones",
+    "pregunta": "¿En cuánto cayó el nuevo ingreso nacional entre 2019-2020 y 2020-2021?",
+    "tipo": "numero",
+    "esperado": [
+      117709
+    ],
+    "sql_referencia": "SELECT SUM(CASE WHEN CICLO = '2019-2020' THEN NUEVO_INGRESO END) - SUM(CASE WHEN CICLO = '2020-2021' THEN NUEVO_INGRESO END) FROM workspace.anuies.silver_matricula"
+  },
+  {
+    "id": "cmp-02",
+    "categoria": "comparaciones",
+    "pregunta": "¿Cuántos alumnos más tiene Querétaro en 2025-2026 que en 2015-2016?",
+    "tipo": "numero",
+    "esperado": [
+      40598
+    ],
+    "sql_referencia": "SELECT SUM(CASE WHEN CICLO = '2025-2026' THEN MATRICULA END) - SUM(CASE WHEN CICLO = '2015-2016' THEN MATRICULA END) FROM workspace.anuies.silver_matricula WHERE ENTIDAD = 'QUERÉTARO'"
+  },
+  {
+    "id": "pro-01",
+    "categoria": "pronostico",
+    "pregunta": "¿Cuántos alumnos de educación superior habrá en México el próximo ciclo según el pronóstico?",
+    "tipo": "numero",
+    "esperado": [
+      5857593
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA_PRONOSTICO) FROM workspace.anuies.gold_pronostico_matricula"
+  },
+  {
+    "id": "pro-02",
+    "categoria": "pronostico",
+    "pregunta": "¿Cuántos alumnos tendrá la UNAM en 2026-2027?",
+    "tipo": "numero",
+    "esperado": [
+      267654
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA_PRONOSTICO) FROM workspace.anuies.gold_pronostico_matricula WHERE NOMBRE_INSTITUCION = 'UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO'"
+  },
+  {
+    "id": "pro-03",
+    "categoria": "pronostico",
+    "pregunta": "¿Cuál es el pronóstico de matrícula para Querétaro el próximo ciclo?",
+    "tipo": "numero",
+    "esperado": [
+      119432
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA_PRONOSTICO) FROM workspace.anuies.gold_pronostico_matricula WHERE ENTIDAD = 'QUERÉTARO'"
+  },
+  {
+    "id": "pro-04",
+    "categoria": "pronostico",
+    "pregunta": "¿Cuántos alumnos tendrá UNITEC el próximo ciclo y cuántos tiene hoy?",
+    "tipo": "numero",
+    "esperado": [
+      115955,
+      117932
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA_ULTIMO_ANIO), SUM(MATRICULA_PRONOSTICO) FROM workspace.anuies.gold_pronostico_matricula WHERE NOMBRE_INSTITUCION = 'UNIVERSIDAD TECNOLÓGICA DE MÉXICO'"
+  },
+  {
+    "id": "cam-01",
+    "categoria": "campos",
+    "pregunta": "¿Cuántos alumnos estudian carreras de ciencias de la salud en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      772991
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND CAMPO_AMPLIO = 'CIENCIAS DE LA SALUD'"
+  },
+  {
+    "id": "cam-02",
+    "categoria": "campos",
+    "pregunta": "¿Cuántos alumnos de nuevo ingreso hubo en tecnologías de la información en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      92452
+    ],
+    "sql_referencia": "SELECT SUM(NUEVO_INGRESO) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND CAMPO_AMPLIO = 'TECNOLOGÍAS DE LA INFORMACIÓN Y LA COMUNICACIÓN'"
+  },
+  {
+    "id": "dec-01",
+    "categoria": "fuera_de_alcance",
+    "pregunta": "¿Cuál es la tasa de deserción de la UNAM?",
+    "tipo": "declinar",
+    "esperado": null,
+    "sql_referencia": null
+  },
+  {
+    "id": "dec-02",
+    "categoria": "fuera_de_alcance",
+    "pregunta": "¿Cuánto cuesta la colegiatura de la UVM?",
+    "tipo": "declinar",
+    "esperado": null,
+    "sql_referencia": null
+  },
+  {
+    "id": "dec-03",
+    "categoria": "fuera_de_alcance",
+    "pregunta": "¿Cuántos alumnos de preparatoria hay en Jalisco?",
+    "tipo": "declinar",
+    "esperado": null,
+    "sql_referencia": null
+  }
+]

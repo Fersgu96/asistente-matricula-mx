@@ -56,10 +56,15 @@ class Resultado:
     filas: list[dict] = field(default_factory=list)
     intentos: int = 0
     error: str | None = None
+    declino: bool = False  # the model said the data can't answer the question
+    modelos: list[str] = field(default_factory=list)  # model that served each call
+    tokens_entrada: int = 0
+    tokens_salida: int = 0
 
 
-def _llamar(cliente: anthropic.Anthropic, **kwargs) -> str:
-    """One request; returns the text of the answer. Falls back to another model on a refusal."""
+def _llamar(cliente: anthropic.Anthropic, resultado: Resultado, **kwargs) -> str:
+    """One request; returns the text of the answer and records the model and token usage.
+    Falls back to another model on a refusal."""
     respuesta = cliente.beta.messages.create(
         model=MODELO,
         max_tokens=16000,
@@ -67,14 +72,18 @@ def _llamar(cliente: anthropic.Anthropic, **kwargs) -> str:
         fallbacks="default",
         **kwargs,
     )
+    resultado.modelos.append(respuesta.model)
+    resultado.tokens_entrada += respuesta.usage.input_tokens
+    resultado.tokens_salida += respuesta.usage.output_tokens
     if respuesta.stop_reason == "refusal":
         raise RuntimeError("The model declined the request")
     return next(b.text for b in respuesta.content if b.type == "text")
 
 
-def _generar_sql(cliente: anthropic.Anthropic, mensajes: list[dict]) -> dict:
+def _generar_sql(cliente: anthropic.Anthropic, resultado: Resultado, mensajes: list[dict]) -> dict:
     texto = _llamar(
         cliente,
+        resultado,
         system=ESQUEMA,
         messages=mensajes,
         output_config={"effort": "medium", "format": FORMATO_SQL},
@@ -89,8 +98,9 @@ def preguntar(pregunta: str, cliente: anthropic.Anthropic | None = None) -> Resu
 
     for intento in (1, 2):
         resultado.intentos = intento
-        plan = _generar_sql(cliente, mensajes)
+        plan = _generar_sql(cliente, resultado, mensajes)
         if not plan["se_puede_responder"]:
+            resultado.declino = True
             resultado.respuesta = f"No puedo responder eso con estos datos: {plan['motivo']}"
             return resultado
         try:
@@ -111,6 +121,7 @@ def preguntar(pregunta: str, cliente: anthropic.Anthropic | None = None) -> Resu
     filas = json.dumps(resultado.filas[:MAX_FILAS_A_RESPUESTA], ensure_ascii=False, default=str)
     resultado.respuesta = _llamar(
         cliente,
+        resultado,
         system=INSTRUCCIONES_RESPUESTA,
         messages=[{
             "role": "user",
