@@ -115,4 +115,5 @@ ANUIES (endpoint JSON) -> data/raw/anuies/*.csv
   de Docker reconstruida y capturas rehechas con 43 / 45, más `app_estados.png`.
 - [x] Capturas de la app en `docs/` y en el README (`app_explorar`, `app_pregunta`,
   `app_pronostico`, `app_estados`).
-- [ ] Actualizar CV y LinkedIn con una sección de proyectos sobre este repo.
+- [x] CV y LinkedIn actualizados con este proyecto (2026-12-16). Los CVs se generan en `cv/`, que
+  está excluido solo en esta laptop (`.git/info/exclude`) y nunca se sube.
