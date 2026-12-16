@@ -8,6 +8,7 @@ venv/
 # Secrets: never commit API keys
 .env
 *.pem
+*.p8
 
 # Data: raw files are downloaded by script, not versioned
 data/raw/*

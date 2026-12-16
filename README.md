@@ -12,6 +12,8 @@ En el ciclo 2025-2026 la Universidad del Valle de México tiene 108,428 alumnos.
 Para el ciclo 2026-2027 el pronóstico estima 110,578 alumnos, unos 2,150 más.
 ```
 
+![Streamlit app: national enrollment per school year](docs/app_explorar.png)
+
 ## Results
 
 | Component | Result |
@@ -150,6 +152,10 @@ ANUIES.RAW.matricula_anuies -> stg_anuies__matricula (view) -> mart_matricula_in
 - **Explore:** national enrollment, new students and graduates per school year (the 2020-2021
   pandemic drop is visible), and enrollment per state.
 - **Forecast 2026-2027:** the forecast per institution, searchable and filterable by state.
+
+| Ask the data | Forecast 2026-2027 |
+|---|---|
+| ![Ask the data tab](docs/app_pregunta.png) | ![Forecast tab](docs/app_pronostico.png) |
 
 ```powershell
 streamlit run app/app.py

@@ -102,7 +102,8 @@ ANUIES (endpoint JSON) -> data/raw/anuies/*.csv
 - [x] **Claves nuevas en esta laptop** (2026-12-16): API de Claude, token de Databricks (alcance
   *BI Tools*) y par de llaves de Snowflake en `C:\Users\Fer\.snowflake\` (fuera del repo).
 - [x] Revocar el token viejo de Databricks y reemplazar la llave pública de Snowflake.
-- [ ] Borrar la clave vieja de la API de Claude en console.anthropic.com.
+- [x] Borrar la clave vieja de la API de Claude en console.anthropic.com.
 - [ ] Casos de evaluación más difíciles (nombres ambiguos, comparaciones de varios pasos).
-- [ ] Capturas de la app en `docs/` y en el README.
+- [x] Capturas de la app en `docs/` y en el README (`app_explorar`, `app_pregunta`,
+  `app_pronostico`).
 - [ ] Actualizar CV y LinkedIn con una sección de proyectos sobre este repo.
