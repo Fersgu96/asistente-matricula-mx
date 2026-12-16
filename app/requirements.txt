@@ -1,0 +1,8 @@
+# What the web app needs at runtime (the Docker image installs only this)
+streamlit>=1.40
+altair>=5
+pandas
+anthropic
+databricks-sql-connector
+sqlglot
+python-dotenv

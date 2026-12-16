@@ -1,0 +1,11 @@
+# Keep secrets, data and local environments out of the image
+.env
+*.p8
+.git
+.venv*
+data/
+dbt/
+evaluacion/
+notebooks/
+tests/
+**/__pycache__
