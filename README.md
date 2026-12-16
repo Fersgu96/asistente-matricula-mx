@@ -19,6 +19,7 @@ Para el ciclo 2026-2027 el pronóstico estima 110,578 alumnos, unos 2,150 más.
 | Data | 26 school years, 770,217 rows, 13,525 institution series; national totals reconciled to the source in every year |
 | Forecast | WAPE **11.3%** vs 11.7% for the naive baseline; beats it in **8 of 8** backtest years (2018-2025); national bias +0.5% |
 | LLM assistant | **31/31** correct on both metrics (95% CI 89%-100%); ~$0.018 and 5.4 s per question |
+| Warehouse | Snowflake + dbt: 3 models, **24/24 data tests**, totals reconciled with Databricks |
 | Safety | Read-only: least-privilege token + a SQL parser that blocks any write (9 unit tests) |
 
 ## Architecture
@@ -117,6 +118,28 @@ LLM involved in the ground truth.
 - Next step: harder cases (ambiguous names, multi-step comparisons), since 100% leaves no room
   to detect improvements.
 
+## 5. Snowflake + dbt: the same data as a tested warehouse
+
+The 26 CSV files are also loaded into Snowflake as raw text
+([`carga_snowflake.py`](src/ingesta/carga_snowflake.py)), and a [dbt project](dbt/) builds the
+analytics layer on top, with every transformation versioned and tested:
+
+```
+ANUIES.RAW.matricula_anuies -> stg_anuies__matricula (view) -> mart_matricula_institucion (table)
+                                                            -> mart_matricula_entidad (table)
+```
+
+- **24 data tests, all passing:** keys unique at every layer, valid values for levels and
+  public/private, ranges for years and shares, plus three custom checks:
+  - cleaning conserves the totals of every school year (raw = staging);
+  - state shares add up to 1 within each school year;
+  - **cross-platform reconciliation:** the 2025-2026 national total in Snowflake equals the
+    one computed in Databricks (5,760,478).
+- The shares test caught a real issue: Snowflake's default `NUMBER` division keeps 6 decimals,
+  so the shares added up to 0.999995. The ratios are now computed as `FLOAT`.
+- **Least privilege again:** a dedicated role and an X-Small warehouse that pauses after 60 s
+  ([`00_setup.sql`](snowflake/00_setup.sql)); key-pair authentication, no passwords.
+
 ## Run it
 
 ```powershell
@@ -133,11 +156,13 @@ copy .env.example .env        # once; then fill in your keys
 | Ask a question | `python -m src.asistente.asistente "¿Cuántos alumnos tiene la UNAM?"` |
 | Unit tests | `python -m pytest tests` |
 | Evaluation | `python -m evaluacion.evaluar --variante baseline` |
+| Load raw data into Snowflake | `python -m src.ingesta.carga_snowflake` |
+| Build and test the dbt models | `python dbt/run_dbt.py build` |
 
 ## Stack
 
 Python · PySpark · Databricks (Delta Lake, Unity Catalog, serverless SQL, MLflow) ·
-scikit-learn · Claude API · sqlglot · pytest
+Snowflake · dbt · scikit-learn · Claude API · sqlglot · pytest
 
 ## Roadmap
 
@@ -146,7 +171,7 @@ scikit-learn · Claude API · sqlglot · pytest
 - [x] LLM assistant: text-to-SQL with a read-only guard
 - [x] Evaluation set and accuracy report
 - [ ] Harder evaluation cases
-- [ ] Snowflake + dbt serving layer
+- [x] Snowflake + dbt layer with 24 data tests
 - [ ] Streamlit app and Docker image
 
 ## Data

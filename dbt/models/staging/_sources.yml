@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Files as they arrive, loaded by src/ingesta/carga_snowflake.py. Every column is text.
+    database: ANUIES
+    schema: RAW
+    tables:
+      - name: matricula_anuies
+        description: >
+          ANUIES higher-education yearbook, one row per school year x state x public/private x
+          institution x level x broad field x program, 2000-2001 to 2025-2026.
+        columns:
+          - name: ciclo
+            data_tests: [not_null]
+          - name: mat_total
+            data_tests: [not_null]

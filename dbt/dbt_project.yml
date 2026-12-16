@@ -1,0 +1,15 @@
+name: anuies
+version: "1.0.0"
+profile: anuies
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  anuies:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,7 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
-.venv/
+.venv*/
 venv/
 .ipynb_checkpoints/
 
@@ -20,3 +20,10 @@ data/processed/*
 .idea/
 .DS_Store
 Thumbs.db
+
+# dbt build output and downloaded packages
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+logs/
+dbt/.user.yml
