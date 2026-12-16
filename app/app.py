@@ -70,7 +70,8 @@ with st.sidebar:
         "Datos públicos del **Anuario ANUIES** (2000-2026) en Databricks, un pronóstico "
         "validado fuera de muestra y un asistente que responde con SQL."
     )
-    st.metric("Exactitud del asistente", "31 / 31", help="Evaluación con 31 preguntas de respuesta conocida")
+    st.metric("Exactitud del asistente", "43 / 45",
+              help="Evaluación con 45 preguntas de respuesta conocida, 14 de ellas difíciles a propósito")
     st.metric("Error del pronóstico (WAPE)", "11.3 %", delta="-0.4 pts vs. ingenuo", delta_color="inverse")
     st.markdown("[Código en GitHub](https://github.com/Fersgu96/asistente-matricula-mx)")
 

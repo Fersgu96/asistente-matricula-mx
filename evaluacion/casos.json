@@ -307,5 +307,141 @@
     "tipo": "declinar",
     "esperado": null,
     "sql_referencia": null
+  },
+  {
+    "id": "amb-01",
+    "categoria": "nombres_ambiguos",
+    "pregunta": "¿Cuántos alumnos tiene la Universidad Autónoma de Guadalajara en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      13488
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'UNIVERSIDAD AUTÓNOMA DE GUADALAJARA'"
+  },
+  {
+    "id": "amb-02",
+    "categoria": "nombres_ambiguos",
+    "pregunta": "¿Cuántos alumnos tiene la UANL en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      135223
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'UNIVERSIDAD AUTÓNOMA DE NUEVO LEÓN'"
+  },
+  {
+    "id": "amb-03",
+    "categoria": "nombres_ambiguos",
+    "pregunta": "¿Cuántos alumnos tiene la Universidad La Salle sumando todos sus campus en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      33525
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION LIKE 'UNIVERSIDAD LA SALLE, A.C.%'"
+  },
+  {
+    "id": "amb-04",
+    "categoria": "nombres_ambiguos",
+    "pregunta": "¿Cuántos alumnos tiene la Ibero Puebla en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      5255
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'UNIVERSIDAD IBEROAMERICANA - PUEBLA'"
+  },
+  {
+    "id": "amb-05",
+    "categoria": "nombres_ambiguos",
+    "pregunta": "¿Cuántos normalistas hay en el país en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      125016
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NIVEL = 'LICENCIATURA EN EDUCACIÓN NORMAL'"
+  },
+  {
+    "id": "mp-01",
+    "categoria": "varios_pasos",
+    "pregunta": "¿Cuántos alumnos más tiene la UNAM que el IPN en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      126812
+    ],
+    "sql_referencia": "SELECT SUM(CASE WHEN NOMBRE_INSTITUCION = 'UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO' THEN MATRICULA END) - SUM(CASE WHEN NOMBRE_INSTITUCION = 'INSTITUTO POLITÉCNICO NACIONAL' THEN MATRICULA END) FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026'"
+  },
+  {
+    "id": "mp-02",
+    "categoria": "varios_pasos",
+    "pregunta": "¿Qué estado tuvo el mayor crecimiento porcentual de matrícula entre 2015-2016 y 2025-2026?",
+    "tipo": "ranking",
+    "esperado": [
+      "GUANAJUATO"
+    ],
+    "sql_referencia": "SELECT ENTIDAD FROM workspace.anuies.silver_matricula GROUP BY ENTIDAD ORDER BY SUM(CASE WHEN CICLO = '2025-2026' THEN MATRICULA END) / SUM(CASE WHEN CICLO = '2015-2016' THEN MATRICULA END) DESC LIMIT 1"
+  },
+  {
+    "id": "mp-03",
+    "categoria": "varios_pasos",
+    "pregunta": "¿En qué ciclo cayó más el nuevo ingreso nacional respecto al ciclo anterior?",
+    "tipo": "ranking",
+    "esperado": [
+      "2020-2021"
+    ],
+    "sql_referencia": "WITH t AS (SELECT CICLO, ANIO_INICIO, SUM(NUEVO_INGRESO) AS n FROM workspace.anuies.silver_matricula GROUP BY CICLO, ANIO_INICIO), d AS (SELECT CICLO, n - LAG(n) OVER (ORDER BY ANIO_INICIO) AS cambio FROM t) SELECT CICLO FROM d ORDER BY cambio ASC NULLS LAST LIMIT 1"
+  },
+  {
+    "id": "mp-04",
+    "categoria": "varios_pasos",
+    "pregunta": "¿En qué estado hay más alumnos en instituciones particulares que en públicas en 2025-2026?",
+    "tipo": "ranking",
+    "esperado": [
+      "QUERÉTARO"
+    ],
+    "sql_referencia": "SELECT ENTIDAD FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' GROUP BY ENTIDAD HAVING SUM(CASE WHEN SOSTENIMIENTO = 'PARTICULAR' THEN MATRICULA ELSE 0 END) > SUM(CASE WHEN SOSTENIMIENTO = 'PÚBLICO' THEN MATRICULA ELSE 0 END)"
+  },
+  {
+    "id": "mp-05",
+    "categoria": "varios_pasos",
+    "pregunta": "¿Cuántas instituciones tienen más de 100,000 alumnos en 2025-2026?",
+    "tipo": "numero",
+    "esperado": [
+      8
+    ],
+    "sql_referencia": "SELECT COUNT(*) FROM (SELECT NOMBRE_INSTITUCION FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' GROUP BY NOMBRE_INSTITUCION HAVING SUM(MATRICULA) > 100000)"
+  },
+  {
+    "id": "mp-06",
+    "categoria": "varios_pasos",
+    "pregunta": "¿Qué institución particular tiene más alumnos de doctorado en 2025-2026?",
+    "tipo": "ranking",
+    "esperado": [
+      "UNIVERSIDAD CUAUHTÉMOC"
+    ],
+    "sql_referencia": "SELECT NOMBRE_INSTITUCION FROM workspace.anuies.silver_matricula WHERE CICLO = '2025-2026' AND NIVEL = 'DOCTORADO' AND SOSTENIMIENTO = 'PARTICULAR' GROUP BY NOMBRE_INSTITUCION ORDER BY SUM(MATRICULA) DESC LIMIT 1"
+  },
+  {
+    "id": "mp-07",
+    "categoria": "varios_pasos",
+    "pregunta": "¿Cuántos alumnos ganará la UANL el próximo ciclo según el pronóstico?",
+    "tipo": "numero",
+    "esperado": [
+      1665
+    ],
+    "sql_referencia": "SELECT SUM(MATRICULA_PRONOSTICO) - SUM(MATRICULA_ULTIMO_ANIO) FROM workspace.anuies.gold_pronostico_matricula WHERE NOMBRE_INSTITUCION = 'UNIVERSIDAD AUTÓNOMA DE NUEVO LEÓN'"
+  },
+  {
+    "id": "dec-04",
+    "categoria": "fuera_de_alcance",
+    "pregunta": "¿Cuántos alumnos estudiaban ingeniería en 2005-2006?",
+    "tipo": "declinar",
+    "esperado": null,
+    "sql_referencia": null
+  },
+  {
+    "id": "dec-05",
+    "categoria": "fuera_de_alcance",
+    "pregunta": "¿Cuántas mujeres estudian en la UNAM?",
+    "tipo": "declinar",
+    "esperado": null,
+    "sql_referencia": null
   }
 ]

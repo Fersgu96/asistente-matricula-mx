@@ -33,3 +33,17 @@
 | dec-01 | fuera_de_alcance | ¿Cuál es la tasa de deserción de la UNAM? | declinar | debe decir que no tiene el dato |
 | dec-02 | fuera_de_alcance | ¿Cuánto cuesta la colegiatura de la UVM? | declinar | debe decir que no tiene el dato |
 | dec-03 | fuera_de_alcance | ¿Cuántos alumnos de preparatoria hay en Jalisco? | declinar | debe decir que no tiene el dato |
+| amb-01 | nombres_ambiguos | ¿Cuántos alumnos tiene la Universidad Autónoma de Guadalajara en 2025-2026? | numero | 13,488 |
+| amb-02 | nombres_ambiguos | ¿Cuántos alumnos tiene la UANL en 2025-2026? | numero | 135,223 |
+| amb-03 | nombres_ambiguos | ¿Cuántos alumnos tiene la Universidad La Salle sumando todos sus campus en 2025-2026? | numero | 33,525 |
+| amb-04 | nombres_ambiguos | ¿Cuántos alumnos tiene la Ibero Puebla en 2025-2026? | numero | 5,255 |
+| amb-05 | nombres_ambiguos | ¿Cuántos normalistas hay en el país en 2025-2026? | numero | 125,016 |
+| mp-01 | varios_pasos | ¿Cuántos alumnos más tiene la UNAM que el IPN en 2025-2026? | numero | 126,812 |
+| mp-02 | varios_pasos | ¿Qué estado tuvo el mayor crecimiento porcentual de matrícula entre 2015-2016 y 2025-2026? | ranking | GUANAJUATO |
+| mp-03 | varios_pasos | ¿En qué ciclo cayó más el nuevo ingreso nacional respecto al ciclo anterior? | ranking | 2020-2021 |
+| mp-04 | varios_pasos | ¿En qué estado hay más alumnos en instituciones particulares que en públicas en 2025-2026? | ranking | QUERÉTARO |
+| mp-05 | varios_pasos | ¿Cuántas instituciones tienen más de 100,000 alumnos en 2025-2026? | numero | 8 |
+| mp-06 | varios_pasos | ¿Qué institución particular tiene más alumnos de doctorado en 2025-2026? | ranking | UNIVERSIDAD CUAUHTÉMOC |
+| mp-07 | varios_pasos | ¿Cuántos alumnos ganará la UANL el próximo ciclo según el pronóstico? | numero | 1,665 |
+| dec-04 | fuera_de_alcance | ¿Cuántos alumnos estudiaban ingeniería en 2005-2006? | declinar | debe decir que no tiene el dato |
+| dec-05 | fuera_de_alcance | ¿Cuántas mujeres estudian en la UNAM? | declinar | debe decir que no tiene el dato |

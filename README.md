@@ -3,7 +3,7 @@
 An end-to-end data project on **25 years of public higher-education enrollment in Mexico**
 (ANUIES yearbook, 2000-2026): a Databricks lakehouse, an enrollment forecast validated
 out of sample, and an LLM assistant that answers questions in Spanish with SQL — measured at
-**31/31 correct answers** on a hand-built evaluation set.
+**43/45 correct answers** on a hand-built evaluation set that includes deliberately hard cases.
 
 ```
 "¿Cuántos alumnos tendrá la UVM el próximo ciclo y cuántos tiene hoy?"
@@ -20,7 +20,7 @@ Para el ciclo 2026-2027 el pronóstico estima 110,578 alumnos, unos 2,150 más.
 |---|---|
 | Data | 26 school years, 770,217 rows, 13,525 institution series; national totals reconciled to the source in every year |
 | Forecast | WAPE **11.3%** vs 11.7% for the naive baseline; beats it in **8 of 8** backtest years (2018-2025); national bias +0.5% |
-| LLM assistant | **31/31** correct on both metrics (95% CI 89%-100%); ~$0.018 and 5.4 s per question |
+| LLM assistant | **43/45** correct on both metrics (95% CI 85%-99%), 31/31 on the base set and 12/14 on the hard set; ~$0.019 and 5.8 s per question |
 | Warehouse | Snowflake + dbt: 3 models, **21/21 data tests**, totals reconciled with Databricks |
 | Safety | Read-only: least-privilege token + a SQL parser that blocks any write (9 unit tests) |
 
@@ -99,26 +99,40 @@ question -> [Claude] SQL -> read-only check -> Databricks SQL warehouse -> [Clau
 
 ## 4. Evaluation
 
-[`evaluacion/`](evaluacion/) measures the assistant on 31 questions
-([list](evaluacion/casos.md)): national totals, states, levels, institutions, rankings,
-comparisons over time, forecast, fields of study, and 3 questions outside the data that it must
-refuse. **Correct answers come from SQL written and checked by hand**, run on Databricks — no
-LLM involved in the ground truth.
+[`evaluacion/`](evaluacion/) measures the assistant on 45 questions
+([list](evaluacion/casos.md)). **Correct answers come from SQL written and checked by hand**,
+run on Databricks — no LLM involved in the ground truth.
 
-| Metric | What it checks | Result |
-|---|---|---|
-| Data correct | the expected number or ranking is in the rows Databricks returned | **31/31** |
-| Answer correct | …and the final sentence states it | **31/31** |
+- **Base set (31):** national totals, states, levels, institutions, rankings, comparisons over
+  time, forecast, fields of study, and 3 questions outside the data that it must refuse.
+- **Hard set (14), added once the base set reached 100%:** ambiguous names (similar
+  institutions, acronyms the schema doesn't list, campuses), multi-step questions (percent
+  growth, year-over-year change with window functions, `HAVING`, forecast minus current), and
+  two refusals with a trap.
+
+| Metric | What it checks | Base | Hard | Total |
+|---|---|---|---|---|
+| Data correct | the expected number or ranking is in the rows Databricks returned | 31/31 | 12/14 | **43/45** |
+| Answer correct | …and the final sentence states it | 31/31 | 12/14 | **43/45** |
+
+The two failures, read one by one:
+
+- **La Salle, all campuses (real miss).** It matched `'%LA SALLE%'` and so added 71 students of
+  the *Escuela Normal La Salle*: 33,596 instead of 33,525. It even said in its answer that those
+  71 might not belong to the university, but didn't remove them.
+- **Engineering in 2005-2006 (a debatable case).** The case expected a refusal, because fields
+  of study aren't classified before 2010-2011. The assistant instead summed programs whose name
+  contains "ingeniería" (520,786) and stated that limitation. It is a reasonable answer to a
+  question that turned out to be answerable; it is kept as a failure rather than rewriting the
+  case after seeing the result.
 
 - The grader was tested before any paid run: perfect answers score 31/31, empty or constant
   answers 0/31.
-- **The only failure in the first run was the grader's, not the assistant's.** "How much did
+- **The only failure in the first run of the base set was the grader's, not the assistant's.** "How much did
   new enrollment drop?" — the assistant answered "fell by 117,709" (correct) while its SQL
   returned −117,709. The grader now compares magnitudes, and saved answers were re-graded
   without new API calls (`--recalificar`).
 - An accidental second run gave a free repetition: all 28 repeated questions got identical grades.
-- Next step: harder cases (ambiguous names, multi-step comparisons), since 100% leaves no room
-  to detect improvements.
 
 ## 5. Snowflake + dbt: the same data as a tested warehouse
 
@@ -199,7 +213,7 @@ Snowflake · dbt · Streamlit · scikit-learn · Claude API · sqlglot · pytest
 - [x] Forecast with walk-forward backtest and MLflow tracking
 - [x] LLM assistant: text-to-SQL with a read-only guard
 - [x] Evaluation set and accuracy report
-- [ ] Harder evaluation cases
+- [x] Harder evaluation cases (12/14)
 - [x] Snowflake + dbt layer with 21 data tests
 - [x] Streamlit app
 - [x] Docker image (build and run verified)
