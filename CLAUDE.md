@@ -80,7 +80,8 @@ ANUIES (endpoint JSON) -> data/raw/anuies/*.csv
 - **dbt:** las participaciones se calculan con `::float` (la división `NUMBER` truncaba y sumaban
   0.999995). Argumentos de pruebas genéricas bajo `arguments:`.
 - **App:** convertir `Decimal` a `float` y usar Altair con `domainMin=0` y el ciclo como eje
-  ordinal; si no, salen ejes negativos y años con comas.
+  ordinal; si no, salen ejes negativos y años con comas. En barras horizontales, altura por barra
+  (`alt.Step`) y `labelOverlap=False`; si no, Altair oculta un nombre de cada dos.
 
 ## Errores que ya me pasaron
 
@@ -110,8 +111,8 @@ ANUIES (endpoint JSON) -> data/raw/anuies/*.csv
 - [x] Revocar el token viejo de Databricks y reemplazar la llave pública de Snowflake.
 - [x] Borrar la clave vieja de la API de Claude en console.anthropic.com.
 - [x] Casos de evaluación más difíciles (nombres ambiguos, comparaciones de varios pasos): 12/14.
-- [ ] Reconstruir la imagen de Docker y rehacer las capturas: la barra lateral ahora dice 43 / 45
-  (las capturas muestran 31 / 31). Aprovechar para arreglar las etiquetas de la gráfica por estado.
+- [x] Etiquetas de la gráfica por estado arregladas (`labelOverlap=False`, `alt.Step(26)`), imagen
+  de Docker reconstruida y capturas rehechas con 43 / 45, más `app_estados.png`.
 - [x] Capturas de la app en `docs/` y en el README (`app_explorar`, `app_pregunta`,
-  `app_pronostico`).
+  `app_pronostico`, `app_estados`).
 - [ ] Actualizar CV y LinkedIn con una sección de proyectos sobre este repo.
