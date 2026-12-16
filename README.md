@@ -140,6 +140,28 @@ ANUIES.RAW.matricula_anuies -> stg_anuies__matricula (view) -> mart_matricula_in
 - **Least privilege again:** a dedicated role and an X-Small warehouse that pauses after 60 s
   ([`00_setup.sql`](snowflake/00_setup.sql)); key-pair authentication, no passwords.
 
+## 6. Web app
+
+[`app/app.py`](app/app.py) is a Streamlit app with three tabs:
+
+- **Ask the data:** type a question in Spanish; the app shows the answer, the SQL that ran and
+  the rows it returned.
+- **Explore:** national enrollment, new students and graduates per school year (the 2020-2021
+  pandemic drop is visible), and enrollment per state.
+- **Forecast 2026-2027:** the forecast per institution, searchable and filterable by state.
+
+```powershell
+streamlit run app/app.py
+```
+
+A [`Dockerfile`](Dockerfile) packages the app without data or secrets: credentials are passed
+at run time.
+
+```powershell
+docker build -t asistente-matricula .
+docker run --rm -p 8501:8501 --env-file .env asistente-matricula
+```
+
 ## Run it
 
 ```powershell
@@ -162,7 +184,7 @@ copy .env.example .env        # once; then fill in your keys
 ## Stack
 
 Python · PySpark · Databricks (Delta Lake, Unity Catalog, serverless SQL, MLflow) ·
-Snowflake · dbt · scikit-learn · Claude API · sqlglot · pytest
+Snowflake · dbt · Streamlit · scikit-learn · Claude API · sqlglot · pytest
 
 ## Roadmap
 
@@ -172,7 +194,8 @@ Snowflake · dbt · scikit-learn · Claude API · sqlglot · pytest
 - [x] Evaluation set and accuracy report
 - [ ] Harder evaluation cases
 - [x] Snowflake + dbt layer with 24 data tests
-- [ ] Streamlit app and Docker image
+- [x] Streamlit app
+- [ ] Docker image (Dockerfile written, build not yet verified)
 
 ## Data
 
