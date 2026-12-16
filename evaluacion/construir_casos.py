@@ -90,6 +90,46 @@ CASOS = [
     ("dec-01", "fuera_de_alcance", "¿Cuál es la tasa de deserción de la UNAM?", "declinar", None),
     ("dec-02", "fuera_de_alcance", "¿Cuánto cuesta la colegiatura de la UVM?", "declinar", None),
     ("dec-03", "fuera_de_alcance", "¿Cuántos alumnos de preparatoria hay en Jalisco?", "declinar", None),
+
+    # ---- Harder cases (added 2026-12) ----
+    # Ambiguous names: similar institutions, acronyms the schema doesn't list, campuses
+    ("amb-01", "nombres_ambiguos", "¿Cuántos alumnos tiene la Universidad Autónoma de Guadalajara en 2025-2026?", "numero",
+     f"SELECT SUM(MATRICULA) FROM {S} WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'UNIVERSIDAD AUTÓNOMA DE GUADALAJARA'"),
+    ("amb-02", "nombres_ambiguos", "¿Cuántos alumnos tiene la UANL en 2025-2026?", "numero",
+     f"SELECT SUM(MATRICULA) FROM {S} WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'UNIVERSIDAD AUTÓNOMA DE NUEVO LEÓN'"),
+    ("amb-03", "nombres_ambiguos", "¿Cuántos alumnos tiene la Universidad La Salle sumando todos sus campus en 2025-2026?", "numero",
+     f"SELECT SUM(MATRICULA) FROM {S} WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION LIKE 'UNIVERSIDAD LA SALLE, A.C.%'"),
+    ("amb-04", "nombres_ambiguos", "¿Cuántos alumnos tiene la Ibero Puebla en 2025-2026?", "numero",
+     f"SELECT SUM(MATRICULA) FROM {S} WHERE CICLO = '2025-2026' AND NOMBRE_INSTITUCION = 'UNIVERSIDAD IBEROAMERICANA - PUEBLA'"),
+    ("amb-05", "nombres_ambiguos", "¿Cuántos normalistas hay en el país en 2025-2026?", "numero",
+     f"SELECT SUM(MATRICULA) FROM {S} WHERE CICLO = '2025-2026' AND NIVEL = 'LICENCIATURA EN EDUCACIÓN NORMAL'"),
+    # Multi-step: differences, ratios, window functions, HAVING, several filters
+    ("mp-01", "varios_pasos", "¿Cuántos alumnos más tiene la UNAM que el IPN en 2025-2026?", "numero",
+     f"SELECT SUM(CASE WHEN NOMBRE_INSTITUCION = '{UNAM}' THEN MATRICULA END) - "
+     f"SUM(CASE WHEN NOMBRE_INSTITUCION = 'INSTITUTO POLITÉCNICO NACIONAL' THEN MATRICULA END) FROM {S} WHERE CICLO = '2025-2026'"),
+    ("mp-02", "varios_pasos", "¿Qué estado tuvo el mayor crecimiento porcentual de matrícula entre 2015-2016 y 2025-2026?", "ranking",
+     f"SELECT ENTIDAD FROM {S} GROUP BY ENTIDAD ORDER BY SUM(CASE WHEN CICLO = '2025-2026' THEN MATRICULA END) / "
+     f"SUM(CASE WHEN CICLO = '2015-2016' THEN MATRICULA END) DESC LIMIT 1"),
+    ("mp-03", "varios_pasos", "¿En qué ciclo cayó más el nuevo ingreso nacional respecto al ciclo anterior?", "ranking",
+     f"WITH t AS (SELECT CICLO, ANIO_INICIO, SUM(NUEVO_INGRESO) AS n FROM {S} GROUP BY CICLO, ANIO_INICIO), "
+     f"d AS (SELECT CICLO, n - LAG(n) OVER (ORDER BY ANIO_INICIO) AS cambio FROM t) "
+     f"SELECT CICLO FROM d ORDER BY cambio ASC NULLS LAST LIMIT 1"),
+    ("mp-04", "varios_pasos", "¿En qué estado hay más alumnos en instituciones particulares que en públicas en 2025-2026?", "ranking",
+     f"SELECT ENTIDAD FROM {S} WHERE CICLO = '2025-2026' GROUP BY ENTIDAD "
+     f"HAVING SUM(CASE WHEN SOSTENIMIENTO = 'PARTICULAR' THEN MATRICULA ELSE 0 END) > "
+     f"SUM(CASE WHEN SOSTENIMIENTO = 'PÚBLICO' THEN MATRICULA ELSE 0 END)"),
+    ("mp-05", "varios_pasos", "¿Cuántas instituciones tienen más de 100,000 alumnos en 2025-2026?", "numero",
+     f"SELECT COUNT(*) FROM (SELECT NOMBRE_INSTITUCION FROM {S} WHERE CICLO = '2025-2026' "
+     f"GROUP BY NOMBRE_INSTITUCION HAVING SUM(MATRICULA) > 100000)"),
+    ("mp-06", "varios_pasos", "¿Qué institución particular tiene más alumnos de doctorado en 2025-2026?", "ranking",
+     f"SELECT NOMBRE_INSTITUCION FROM {S} WHERE CICLO = '2025-2026' AND NIVEL = 'DOCTORADO' AND SOSTENIMIENTO = 'PARTICULAR' "
+     f"GROUP BY NOMBRE_INSTITUCION ORDER BY SUM(MATRICULA) DESC LIMIT 1"),
+    ("mp-07", "varios_pasos", "¿Cuántos alumnos ganará la UANL el próximo ciclo según el pronóstico?", "numero",
+     f"SELECT SUM(MATRICULA_PRONOSTICO) - SUM(MATRICULA_ULTIMO_ANIO) FROM {G} "
+     f"WHERE NOMBRE_INSTITUCION = 'UNIVERSIDAD AUTÓNOMA DE NUEVO LEÓN'"),
+    # Out of scope, with a trap: the column exists but not for that year / the data has no such column
+    ("dec-04", "fuera_de_alcance", "¿Cuántos alumnos estudiaban ingeniería en 2005-2006?", "declinar", None),
+    ("dec-05", "fuera_de_alcance", "¿Cuántas mujeres estudian en la UNAM?", "declinar", None),
 ]
 
 

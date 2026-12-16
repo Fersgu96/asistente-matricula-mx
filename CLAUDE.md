@@ -21,7 +21,7 @@ en él** y las decisiones que no hay que deshacer.
 ```
 ANUIES (endpoint JSON) -> data/raw/anuies/*.csv
   -> Databricks: bronze -> silver -> gold_pronostico_matricula (MLflow)
-  -> Asistente LLM (texto a SQL, solo lectura) -> evaluación (31 casos)
+  -> Asistente LLM (texto a SQL, solo lectura) -> evaluación (45 casos, 43/45)
   -> Snowflake RAW -> dbt (staging + 2 marts, 21 pruebas)
   -> App Streamlit (+ Dockerfile)
 ```
@@ -63,6 +63,12 @@ ANUIES (endpoint JSON) -> data/raw/anuies/*.csv
   **valores absolutos** (el asistente puede devolver −117,709 y decir "bajó 117,709").
   `--recalificar` recalifica sin llamar a la API. Hay un candado (`.corriendo`) para no correrla
   dos veces a la vez.
+- **Casos difíciles (14, `amb-*`, `mp-*`, `dec-04/05`): 12/14.** Los dos fallos se quedan como
+  están, a propósito: `amb-03` (La Salle) es un fallo real; `dec-04` (ingeniería 2005-2006) es
+  debatible porque el asistente respondió razonablemente con `CARRERA`. No reescribir un caso
+  después de ver el resultado para que pase.
+- **`CAMPO_AMPLIO` antes de 2010-2011 es NULL**, no cadena vacía (`esquema.py` dice "EMPTY
+  STRING"). No se ha corregido para no mover la línea base; corregirlo sería una variante nueva.
 - **Snowflake:**
   - Rol `ANUIES_DEV`, warehouse `ANUIES_WH` (XS, se pausa a los 60 s), base `ANUIES` con esquemas
     `RAW` y `ANALYTICS`.
@@ -103,7 +109,9 @@ ANUIES (endpoint JSON) -> data/raw/anuies/*.csv
   *BI Tools*) y par de llaves de Snowflake en `C:\Users\Fer\.snowflake\` (fuera del repo).
 - [x] Revocar el token viejo de Databricks y reemplazar la llave pública de Snowflake.
 - [x] Borrar la clave vieja de la API de Claude en console.anthropic.com.
-- [ ] Casos de evaluación más difíciles (nombres ambiguos, comparaciones de varios pasos).
+- [x] Casos de evaluación más difíciles (nombres ambiguos, comparaciones de varios pasos): 12/14.
+- [ ] Reconstruir la imagen de Docker y rehacer las capturas: la barra lateral ahora dice 43 / 45
+  (las capturas muestran 31 / 31). Aprovechar para arreglar las etiquetas de la gráfica por estado.
 - [x] Capturas de la app en `docs/` y en el README (`app_explorar`, `app_pregunta`,
   `app_pronostico`).
 - [ ] Actualizar CV y LinkedIn con una sección de proyectos sobre este repo.
