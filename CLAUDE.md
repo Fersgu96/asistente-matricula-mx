@@ -22,7 +22,7 @@ en él** y las decisiones que no hay que deshacer.
 ANUIES (endpoint JSON) -> data/raw/anuies/*.csv
   -> Databricks: bronze -> silver -> gold_pronostico_matricula (MLflow)
   -> Asistente LLM (texto a SQL, solo lectura) -> evaluación (31 casos)
-  -> Snowflake RAW -> dbt (staging + 2 marts, 24 pruebas)
+  -> Snowflake RAW -> dbt (staging + 2 marts, 21 pruebas)
   -> App Streamlit (+ Dockerfile)
 ```
 
@@ -84,16 +84,25 @@ ANUIES (endpoint JSON) -> data/raw/anuies/*.csv
 - `git add` antes de crear la rama: se arregla con `git switch -c <rama>` (los cambios se van con
   uno).
 - Aviso de CRLF al hacer `git add` en Windows: es normal.
+- `JWT token is invalid` en Snowflake con la llave bien registrada → el reloj de Windows iba
+  38 s adelantado. Se arregla en Configuración → Hora → *Sincronizar ahora*.
+- `Invalid Public key` al registrar la llave → copiar el SQL del chat reemplazó la llave en el
+  portapapeles. Mejor que la terminal arme el SQL completo con la llave adentro.
+- `openssl` no se reconoce en PowerShell → no está en el PATH; usar
+  `C:\Program Files\Git\usr\bin\openssl.exe`.
+- `python` abría la Microsoft Store → apagar los alias de `python.exe` en Configuración →
+  Aplicaciones → Alias de ejecución de aplicaciones.
+- Docker: *Virtualization is disabled in firmware* → activar Intel Virtualization Technology en
+  la BIOS (ThinkPad: F1 → Security → Virtualization).
 
 ## Pendiente
 
-- [ ] **Docker:** instalar Docker Desktop (requiere administrador y WSL; pedir permiso al dueño de
-  la laptop), `docker build` / `docker run --env-file .env`, y marcar Docker como verificado en el
-  README.
-- [ ] **Claves nuevas en esta laptop**, no copiadas: API de Claude, token de Databricks (alcance
-  *BI Tools*) y un par de llaves nuevo de Snowflake registrado con `ALTER USER ... SET
-  RSA_PUBLIC_KEY`. Escribirlas en un `.env` nuevo a partir de `.env.example`.
-- [ ] Revocar las claves de la computadora anterior y quitar su llave pública de Snowflake.
+- [x] **Docker:** Docker Desktop + WSL instalados, `docker build` y `docker run --env-file .env`
+  verificados (2026-12-16).
+- [x] **Claves nuevas en esta laptop** (2026-12-16): API de Claude, token de Databricks (alcance
+  *BI Tools*) y par de llaves de Snowflake en `C:\Users\Fer\.snowflake\` (fuera del repo).
+- [x] Revocar el token viejo de Databricks y reemplazar la llave pública de Snowflake.
+- [ ] Borrar la clave vieja de la API de Claude en console.anthropic.com.
 - [ ] Casos de evaluación más difíciles (nombres ambiguos, comparaciones de varios pasos).
 - [ ] Capturas de la app en `docs/` y en el README.
 - [ ] Actualizar CV y LinkedIn con una sección de proyectos sobre este repo.
