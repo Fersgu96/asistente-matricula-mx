@@ -171,6 +171,8 @@ ANUIES.RAW.matricula_anuies -> stg_anuies__matricula (view) -> mart_matricula_in
 |---|---|
 | ![Ask the data tab](docs/app_pregunta.png) | ![Forecast tab](docs/app_pronostico.png) |
 
+![Explore tab: enrollment per state, 2025-2026](docs/app_estados.png)
+
 ```powershell
 streamlit run app/app.py
 ```

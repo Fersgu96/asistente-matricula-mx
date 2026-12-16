@@ -130,11 +130,12 @@ with tab_explorar:
         .mark_bar()
         .encode(
             x=alt.X("matricula:Q", title="Alumnos", scale=alt.Scale(domainMin=0), axis=alt.Axis(format=",.0f")),
-            y=alt.Y("estado:N", title=None, sort="-x"),
+            # Without labelOverlap=False Altair hides every other state name when they don't fit
+            y=alt.Y("estado:N", title=None, sort="-x", axis=alt.Axis(labelOverlap=False, labelLimit=220)),
             tooltip=["estado", alt.Tooltip("matricula:Q", format=",.0f", title="Alumnos"),
                      alt.Tooltip("pct_particular:Q", format=".0%", title="En particulares")],
         )
-        .properties(height=700)
+        .properties(height=alt.Step(26))  # a fixed height per bar, so every name has room
     )
     st.altair_chart(barras, use_container_width=True)
 
