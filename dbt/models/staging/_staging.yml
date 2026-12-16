@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_anuies__matricula
+    description: >
+      Typed and cleaned enrollment at program level. Text is upper case without surrounding
+      spaces; programs duplicated only by stray spaces are summed into one row.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ciclo, entidad, sostenimiento, nombre_institucion, nivel, campo_amplio, carrera]
+    columns:
+      - name: ciclo
+        description: School year, e.g. '2025-2026'.
+        data_tests: [not_null]
+      - name: anio_inicio
+        description: Year the school year starts.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 2000, max_value: 2025}
+      - name: entidad
+        description: Mexican state.
+        data_tests: [not_null]
+      - name: sostenimiento
+        description: Public or private.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['PÚBLICO', 'PARTICULAR']
+      - name: nivel
+        description: Level of study.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['TÉCNICO SUPERIOR', 'LICENCIATURA UNIVERSITARIA Y TECNOLÓGICA',
+                         'LICENCIATURA EN EDUCACIÓN NORMAL', 'ESPECIALIDAD', 'MAESTRÍA', 'DOCTORADO']
+      - name: campo_amplio
+        description: Broad field of study. Null before 2010-2011, when the classification starts.
+      - name: matricula
+        description: Total enrolled students.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 0}
+      - name: nuevo_ingreso
+        description: First-year students.
+        data_tests: [not_null]
+      - name: egresados
+        description: Graduates.
+        data_tests: [not_null]

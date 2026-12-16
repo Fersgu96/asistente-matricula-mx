@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: mart_matricula_institucion
+    description: >
+      Enrollment per school year x state x public/private x institution x level, with the change
+      against the previous school year. Ready for dashboards and for the LLM assistant.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ciclo, entidad, sostenimiento, nombre_institucion, nivel]
+    columns:
+      - name: matricula
+        data_tests: [not_null]
+      - name: matricula_ciclo_anterior
+        description: Enrollment of the same institution, state and level the previous school year (null the first year it appears).
+      - name: cambio_vs_ciclo_anterior
+        description: matricula minus matricula_ciclo_anterior.
+
+  - name: mart_matricula_entidad
+    description: Enrollment per school year and state, with growth and shares.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ciclo, entidad]
+    columns:
+      - name: entidad
+        data_tests: [not_null]
+      - name: participacion_particular
+        description: Share of the state's students in private institutions (0 to 1).
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 0, max_value: 1}
+      - name: participacion_nacional
+        description: Share of the national total (0 to 1). Sums to 1 within each school year.
+      - name: crecimiento_anual
+        description: Growth against the previous school year (0.05 = +5%). Null for 2000-2001.
