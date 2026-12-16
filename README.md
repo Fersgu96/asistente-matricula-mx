@@ -19,7 +19,7 @@ Para el ciclo 2026-2027 el pronóstico estima 110,578 alumnos, unos 2,150 más.
 | Data | 26 school years, 770,217 rows, 13,525 institution series; national totals reconciled to the source in every year |
 | Forecast | WAPE **11.3%** vs 11.7% for the naive baseline; beats it in **8 of 8** backtest years (2018-2025); national bias +0.5% |
 | LLM assistant | **31/31** correct on both metrics (95% CI 89%-100%); ~$0.018 and 5.4 s per question |
-| Warehouse | Snowflake + dbt: 3 models, **24/24 data tests**, totals reconciled with Databricks |
+| Warehouse | Snowflake + dbt: 3 models, **21/21 data tests**, totals reconciled with Databricks |
 | Safety | Read-only: least-privilege token + a SQL parser that blocks any write (9 unit tests) |
 
 ## Architecture
@@ -129,8 +129,9 @@ ANUIES.RAW.matricula_anuies -> stg_anuies__matricula (view) -> mart_matricula_in
                                                             -> mart_matricula_entidad (table)
 ```
 
-- **24 data tests, all passing:** keys unique at every layer, valid values for levels and
-  public/private, ranges for years and shares, plus three custom checks:
+- **21 data tests, all passing** (`dbt build` reports 24 nodes: 3 models + 21 tests): keys
+  unique at every layer, valid values for levels and public/private, ranges for years and
+  shares, plus three custom checks:
   - cleaning conserves the totals of every school year (raw = staging);
   - state shares add up to 1 within each school year;
   - **cross-platform reconciliation:** the 2025-2026 national total in Snowflake equals the
@@ -155,7 +156,7 @@ streamlit run app/app.py
 ```
 
 A [`Dockerfile`](Dockerfile) packages the app without data or secrets: credentials are passed
-at run time.
+at run time. The image runs as a non-root user, and both the build and the run are verified.
 
 ```powershell
 docker build -t asistente-matricula .
@@ -193,9 +194,9 @@ Snowflake · dbt · Streamlit · scikit-learn · Claude API · sqlglot · pytest
 - [x] LLM assistant: text-to-SQL with a read-only guard
 - [x] Evaluation set and accuracy report
 - [ ] Harder evaluation cases
-- [x] Snowflake + dbt layer with 24 data tests
+- [x] Snowflake + dbt layer with 21 data tests
 - [x] Streamlit app
-- [ ] Docker image (Dockerfile written, build not yet verified)
+- [x] Docker image (build and run verified)
 
 ## Data
 

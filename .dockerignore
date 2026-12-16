@@ -1,6 +1,7 @@
 # Keep secrets, data and local environments out of the image
 .env
 *.p8
+*.pem
 .git
 .venv*
 data/
